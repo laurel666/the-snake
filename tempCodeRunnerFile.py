@@ -1,0 +1,1 @@
+self.new_direction
