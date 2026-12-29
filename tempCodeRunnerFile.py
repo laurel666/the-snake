@@ -1,1 +1,0 @@
-self.new_direction
