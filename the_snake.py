@@ -41,6 +41,12 @@ pygame.init()
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 pygame.display.set_caption('Змейка')
 clock = pygame.time.Clock()
+directions = {
+    pygame.K_UP: UP,
+    pygame.K_DOWN: DOWN,
+    pygame.K_LEFT: LEFT,
+    pygame.K_RIGHT: RIGHT,
+}
 
 
 class GameObject:
@@ -86,6 +92,7 @@ class Snake(GameObject):
     ) -> None:
         super().__init__(position, body_color)
         self.reset()
+        self.direction = RIGHT
 
     def get_head_position(self) -> tuple[int, int]:
         """Возвращает координаты головы змейки."""
@@ -141,6 +148,7 @@ class Snake(GameObject):
 
 class Apple(GameObject):
     """Игровой объект «Яблоко».
+
     Управляет отрисовкой яблока и генерацией его случайных координат.
     """
 
@@ -181,14 +189,8 @@ def handle_keys(game_object) -> None:
             pygame.quit()
             raise SystemExit
         elif event.type == pygame.KEYDOWN:
-            directions = {
-                pygame.K_UP: UP,
-                pygame.K_DOWN: DOWN,
-                pygame.K_LEFT: LEFT,
-                pygame.K_RIGHT: RIGHT,
-            }
-            if event.key in directions:
-                game_object.update_direction(directions[event.key])
+            new_direction = directions.get(event.key, game_object.direction)
+            game_object.update_direction(new_direction)
 
 
 def main() -> None:
